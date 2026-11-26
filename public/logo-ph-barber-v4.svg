@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#0b0d12"/>
+  <rect x="40" y="40" width="520" height="520" rx="34" fill="#efece4"/>
+  <!-- P -->
+  <path fill="#0b0d12" fill-rule="evenodd" d="M125 208 L143 190 H255 L275 210 V300 L255 320 H181 V410 H125 Z M181 236 H222 V274 H181 Z"/>
+  <!-- H -->
+  <path fill="#0b0d12" d="M305 208 L323 190 H361 V410 H305 Z"/>
+  <path fill="#0b0d12" d="M419 190 H457 L475 208 V410 H419 Z"/>
+  <!-- navalha: travessão inclinado -->
+  <polygon points="361,314 419,284 419,324 361,354" fill="#2563eb"/>
+</svg>

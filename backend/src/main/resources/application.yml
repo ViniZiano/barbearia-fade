@@ -1,0 +1,101 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: barbearia-api
+    autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/barbearia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DATABASE_USER:barbearia}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: always
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 15000
+      mail.smtp.writetimeout: 15000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  # Origem pública do SITE (front-end). Usada na checagem de origem, nos links das mensagens e no QR Code.
+  url: ${APP_URL:http://127.0.0.1:3000}
+  allowed-origins: ${APP_ALLOWED_ORIGINS:}
+  # 32+ caracteres. Vazio = segredo aleatório a cada início (as sessões caem ao reiniciar).
+  jwt-secret: ${APP_JWT_SECRET:}
+  session-hours: ${APP_SESSION_HOURS:12}
+  session-max-hours: ${APP_SESSION_MAX_HOURS:24}
+  cookie-secure: ${APP_COOKIE_SECURE:false}
+  # 32+ caracteres; exigido em POST /api/cron (Authorization: Bearer ...).
+  cron-secret: ${APP_CRON_SECRET:}
+  # Rotina interna de lembretes/lista de espera (1 min). Desligue se usar só o POST /api/cron externo.
+  scheduler-enabled: ${APP_SCHEDULER_ENABLED:true}
+  # Catálogo de exemplo e links sem HTTPS (somente para testes locais).
+  seed-demo: ${APP_SEED_DEMO:false}
+  admin:
+    name: ${ADMIN_NAME:PH}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  mercadopago:
+    access-token: ${MERCADOPAGO_ACCESS_TOKEN:}
+    webhook-secret: ${MERCADOPAGO_WEBHOOK_SECRET:}
+    api-base: ${MERCADOPAGO_API_BASE:https://api.mercadopago.com}
+  whatsapp:
+    relay-url: ${WHATSAPP_RELAY_URL:}
+    relay-token: ${WHATSAPP_RELAY_TOKEN:}
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    whatsapp-from: ${TWILIO_WHATSAPP_FROM:}
+    reminder-content-sid: ${TWILIO_REMINDER_CONTENT_SID:}
+    waitlist-content-sid: ${TWILIO_WAITLIST_CONTENT_SID:}
+  mail:
+    from: ${MAIL_FROM:}
+
+---
+# Perfil "dev": H2 em memória, sem MySQL. Rode com SPRING_PROFILES_ACTIVE=dev
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:barbearia;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+app:
+  seed-demo: true
+  admin:
+    email: admin@barbearia.local
+    password: trocar-esta-senha

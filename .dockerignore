@@ -1,0 +1,10 @@
+node_modules
+.next
+.next-ux
+.next-e2e
+.data
+.env*
+.git
+test-results
+playwright-report
+docs/screenshots

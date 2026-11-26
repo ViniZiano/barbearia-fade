@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS gallery_images (id text PRIMARY KEY, title text NOT NULL, file_name text NOT NULL UNIQUE, consent boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), user_id text NOT NULL REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS cash_adjustments (id text PRIMARY KEY, cash_session_id text NOT NULL REFERENCES cash_sessions(id), amount integer NOT NULL CHECK(amount<>0), reason text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), user_id text NOT NULL REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS professional_services (professional_id text NOT NULL REFERENCES professionals(id), service_id text NOT NULL REFERENCES services(id), duration integer CHECK(duration>0), commission_basis_points integer CHECK(commission_basis_points BETWEEN 0 AND 10000), commission_fixed integer CHECK(commission_fixed>=0), PRIMARY KEY(professional_id,service_id));
+INSERT INTO schema_migrations(version) VALUES(3) ON CONFLICT DO NOTHING;

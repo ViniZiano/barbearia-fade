@@ -1,0 +1,315 @@
+/* Fade: shared semantic palette. Dark is the initial theme. */
+:root {
+  --auth-background: #f6f7f9;
+  --auth-surface: #ffffff;
+  --auth-text: #17202e;
+  --auth-muted: #5b6575;
+  --auth-line: #8993a2;
+  --auth-soft-line: #dfe3e9;
+  --auth-brand-background: #0b0d10;
+  --auth-brand-text: #f5f6f8;
+  --auth-brand-muted: #a6adb8;
+  --auth-brand-line: #30353d;
+  --auth-danger: #b42338;
+  --auth-danger-background: #ffedf0;
+  --auth-notice-background: #e8efff;
+  --auth-notice-text: #1d4ed8;
+  color-scheme: dark;
+  --background: #0b0d10;
+  --sidebar-background: #111318;
+  --surface-base: #1a1d22;
+  --surface-elevated: #22262d;
+  --border: #30353d;
+  --border-strong: #6e798a;
+  --text-primary: #f5f6f8;
+  --text-secondary: #a6adb8;
+  --text-secondary-strong: #a6adb8;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #172a4c;
+  --primary-text: #8db8ff;
+  --on-primary: #ffffff;
+  --focus: #8db8ff;
+  --success: #72cba0;
+  --success-soft: #172c24;
+  --warning: #e5bb70;
+  --warning-soft: #302719;
+  --danger: #f49b9b;
+  --danger-soft: #351f24;
+  --disabled: #7f8998;
+  --disabled-surface: #252a32;
+  --overlay: rgb(0 0 0 / 64%);
+  --shadow: rgb(0 0 0 / 16%);
+  --brand-background: #f5f6f8;
+  --brand-foreground: #0b0d10;
+  --theme-color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f5f6f8;
+  --sidebar-background: #ffffff;
+  --surface-base: #ffffff;
+  --surface-elevated: #eaedf2;
+  --border: #dde1e7;
+  --border-strong: #778293;
+  --text-primary: #111827;
+  --text-secondary: #667085;
+  --text-secondary-strong: #556174;
+  --primary-soft: #e8efff;
+  --primary-text: #1d4ed8;
+  --focus: #2563eb;
+  --success: #176b45;
+  --success-soft: #e8f5ee;
+  --warning: #855400;
+  --warning-soft: #fff3da;
+  --danger: #b42338;
+  --danger-soft: #ffedf0;
+  --disabled: #667085;
+  --disabled-surface: #eaedf2;
+  --overlay: rgb(17 24 39 / 48%);
+  --shadow: rgb(17 24 39 / 8%);
+  --brand-background: #111827;
+  --brand-foreground: #ffffff;
+  --theme-color-scheme: light;
+}
+/* Compatibility aliases keep every existing route on the same palette. */
+:root {
+  --bg: var(--background);
+  --surface: var(--surface-base);
+  --soft: var(--surface-elevated);
+  --line: var(--border);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent: var(--primary);
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--primary-soft);
+  color: var(--text-primary);
+}
+input,
+select,
+textarea {
+  accent-color: var(--primary);
+}
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+.theme-settings {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+.theme-settings h2 {
+  font-size: 17px;
+  margin: 6px 0;
+}
+.theme-settings p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.theme-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.theme-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-options button[aria-pressed="true"] {
+  border-color: var(--primary-text);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  box-shadow: inset 0 0 0 1px var(--primary-text);
+}
+/* Neutral surfaces carry the content; blue marks actions and selection. */
+body .brand .brand-icon {
+  background: transparent;
+  color: var(--brand-foreground);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.brand-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fade-logo-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+body .brand.fade-brand .brand-lockup {
+  display: block;
+  width: 144px;
+  height: 64px;
+  flex-shrink: 0;
+}
+body .fade-public-brand {
+  width: 135px;
+  height: 60px;
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  body .mobile-brand .brand.fade-brand .brand-lockup {
+    width: 108px;
+    height: 48px;
+  }
+  body .fade-public-brand {
+    width: 112px;
+    height: 50px;
+  }
+}
+body .urban-app .current-avatar,
+body .urban-app .avatar,
+body .urban-app .avatar.dark {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+body .urban-app .focused-sidebar {
+  background: var(--sidebar-background);
+}
+body .urban-app .focused-sidebar .primary-navigation a.active {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border-color: var(--border);
+  box-shadow: inset 3px 0 var(--primary);
+}
+body .urban-app .btn.primary {
+  color: var(--on-primary);
+}
+body
+  :is(.urban-app, .product-login, .product-public)
+  :is(input, select, textarea) {
+  border-color: var(--border-strong);
+}
+body .urban-app .toast {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+body .urban-app .toast > svg {
+  color: var(--success);
+}
+body
+  :is(.urban-app, .product-public, .product-login)
+  .btn.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+body .urban-app .btn.selected,
+body .urban-app .btn[aria-pressed="true"] {
+  background: var(--primary-soft);
+  border-color: var(--primary-text);
+  color: var(--primary-text);
+}
+body .urban-app .btn.primary[aria-pressed="true"] {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+body .urban-app .simple-bottom {
+  background: var(--sidebar-background);
+  box-shadow: none;
+}
+body .urban-app .time-event:is(.pending, .completed) {
+  background: var(--surface-elevated);
+}
+body .urban-app :is(.home-next.in-chair, .compact-booking.in-chair) {
+  background: var(--surface-base);
+  border-left: 3px solid var(--primary);
+}
+body .urban-app .compact-booking.is-next {
+  box-shadow: inset 2px 0 var(--primary);
+}
+body .urban-app .badge.in-progress {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+body .urban-app .badge:is(.confirmed, .completed, .paid) {
+  background: var(--success-soft);
+  color: var(--success);
+}
+body .urban-app .badge.pending {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+body .urban-app .badge:is(.cancelled, .no_show) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+body .urban-app .daily-shortcuts > button > span {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+body .urban-app .daily-shortcuts > button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+}
+body .urban-app .contact-row :is(b, h3) {
+  color: var(--text-primary);
+}
+body .urban-app .btn:disabled,
+body :is(.product-login, .product-public) .btn:disabled {
+  background: var(--disabled-surface);
+  color: var(--disabled);
+  border-color: var(--border);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Printed reports remain legible even when the screen preference is dark. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --theme-color-scheme: light;
+    --background: #ffffff;
+    --surface-base: #ffffff;
+    --surface-elevated: #eaedf2;
+    --sidebar-background: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #667085;
+    --text-secondary-strong: #556174;
+    --border: #dde1e7;
+    --primary-text: #1d4ed8;
+    --primary-soft: #e8efff;
+    --success: #176b45;
+    --success-soft: #e8f5ee;
+    --warning: #855400;
+    --warning-soft: #fff3da;
+    --danger: #b42338;
+    --danger-soft: #ffedf0;
+  }
+}

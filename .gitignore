@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-ux/
+.next-e2e/
+.env*
+!.env.example
+.data/
+test-results/
+playwright-report/
+*.tsbuildinfo
+# Back-end Java
+backend/rodar.ps1
+backend/target/
+# Arquivos de teste locais
+cookies.txt
+login.json
+*.local.json

@@ -1,0 +1,4 @@
+// Never cache private responses or simulate successful mutations offline.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>new Response('<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fade · Sem conexão</title><body style="font-family:system-ui;background:#f7f6f3;padding:10%;color:#171816"><h1>Vamos reconectar.</h1><p>Você está sem internet. Sua agenda e seus pagamentos precisam da confirmação do servidor.</p><p>Nenhuma nova operação foi confirmada offline.</p><button onclick="location.reload()" style="padding:14px 22px;background:#171816;color:white;border:0">Tentar novamente</button></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));}});

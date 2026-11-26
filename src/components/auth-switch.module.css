@@ -1,0 +1,274 @@
+.stage.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  overflow: clip;
+  outline: none;
+}
+.circle {
+  position: absolute;
+  width: max(180vw, 220vh, 2200px);
+  aspect-ratio: 1;
+  right: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: var(--auth-brand-background);
+  transform: translateY(-50%);
+  transition: transform 600ms cubic-bezier(0.65, 0, 0.25, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+.signUpMode .circle {
+  transform: translate(100%, -50%);
+}
+.visual {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  padding: 40px clamp(32px, 5vw, 80px);
+  color: var(--auth-brand-text);
+  transition: transform 600ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+.signUpMode .visual {
+  transform: translateX(100%);
+}
+.wordmark {
+  width: 180px;
+  height: 80px;
+  align-self: start;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.wordmark span {
+  font-weight: 400;
+}
+.panelBody {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+  padding-block: 40px;
+}
+.monogram {
+  width: 150px;
+  height: 150px;
+}
+.panelCopy {
+  animation: copyIn 450ms ease both;
+}
+.panelCopy h2 {
+  font: 500 clamp(26px, 2.5vw, 36px)/1.2 var(--font-heading);
+  margin: 0 0 10px;
+}
+.panelCopy p {
+  font-size: 14px;
+  color: var(--auth-brand-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+.panelButton {
+  min-width: 160px;
+  min-height: 46px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--auth-brand-text);
+  font: 600 15px var(--font-ui);
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background 150ms;
+}
+.panelButton:hover:not(:disabled) {
+  background: var(--primary);
+}
+.panelButton:disabled {
+  cursor: default;
+}
+.signature {
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--auth-brand-muted);
+}
+.formsPane {
+  width: 50%;
+  margin-left: 50%;
+  padding: 48px clamp(28px, 5vw, 88px) 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  transition: transform 600ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+.signUpMode .formsPane {
+  transform: translateX(-100%);
+}
+.forms {
+  display: grid;
+  width: 100%;
+  max-width: 410px;
+  margin-inline: auto;
+}
+.form {
+  grid-area: 1/1;
+  align-self: center;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(-32px);
+  pointer-events: none;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+.form[data-auth-form="signup"] {
+  transform: translateX(32px);
+}
+.form[data-active="true"] {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition-duration: 500ms, 180ms;
+  transition-delay: 100ms, 420ms;
+}
+.form[inert] {
+  pointer-events: none;
+}
+.form h1:focus {
+  outline: none;
+}
+.mobileBrand,
+.mobileSwitch {
+  display: none;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 410px;
+  margin: 28px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--auth-soft-line);
+  font-size: 12px;
+  color: var(--auth-muted);
+}
+.feedback {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto 20px;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.stage[data-transitioning="true"] .footer {
+  opacity: 0;
+  pointer-events: none;
+}
+.stage :is(a, button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+@keyframes copyIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .stage.stage {
+    display: block;
+  }
+  .circle,
+  .visual {
+    display: none;
+  }
+  .formsPane {
+    width: 100%;
+    margin: 0;
+    padding: 28px 24px max(24px, env(safe-area-inset-bottom));
+    transform: none;
+    transition: none;
+  }
+  .signUpMode .formsPane {
+    transform: none;
+  }
+  .mobileBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 430px;
+    width: 100%;
+    margin: 0 auto 28px;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .mobileBrand > span {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .forms {
+    max-width: 430px;
+  }
+  .form {
+    align-self: start;
+    transform: translateX(-20px);
+  }
+  .form[data-auth-form="signup"] {
+    transform: translateX(20px);
+  }
+  .form[data-active="true"] {
+    transform: none;
+    transition-duration: 500ms, 220ms;
+    transition-delay: 80ms, 160ms;
+  }
+  .mobileSwitch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--auth-muted);
+  }
+  .mobileSwitch button {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    font: 600 15px var(--font-ui);
+    color: var(--primary-hover);
+    cursor: pointer;
+  }
+  .footer {
+    max-width: 430px;
+  }
+}
+@media (max-width: 360px) {
+  .formsPane {
+    padding-inline: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

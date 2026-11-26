@@ -1,0 +1,78 @@
+.prompt,
+.signed {
+  font-size: 12px;
+  color: var(--text-secondary-strong);
+  margin: 18px 0 24px;
+  padding: 12px 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  line-height: 1.6;
+}
+.prompt summary {
+  cursor: pointer;
+  min-height: 32px;
+  align-content: center;
+}
+.prompt form {
+  margin: 15px 0;
+}
+.prompt label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary-strong);
+  margin: 12px 0;
+}
+.prompt input {
+  display: block;
+  min-height: 46px;
+  width: 100%;
+  margin-top: 5px;
+  background: var(--surface-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+.prompt button {
+  min-height: 44px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.prompt form > a {
+  display: block;
+  min-height: 40px;
+  padding-top: 12px;
+  color: var(--text-secondary-strong);
+  font-size: 11px;
+}
+.prompt p {
+  color: var(--text-secondary-strong);
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.prompt [role="alert"] {
+  color: var(--danger);
+}
+.signed {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.signed a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+.prompt :is(input, button, a, summary):focus-visible,
+.signed a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
