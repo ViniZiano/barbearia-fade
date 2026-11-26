@@ -186,7 +186,10 @@ test("virada da meia-noite em Recife atualiza a tela aberta e mostra vazio sem e
 }) => {
   const data = await state(page);
   let requests = 0;
-  await page.clock.install({ time: new Date("2026-11-15T02:59:59Z") });
+  // O relógio falso corre em tempo real. Começa 29s antes da meia-noite e só
+  // é pausado em 02:59:59Z, depois que a página carregou, para que um runner
+  // lento do CI não atravesse a virada antes do teste fazer a primeira checagem.
+  await page.clock.install({ time: new Date("2026-11-15T02:59:30Z") });
   const snapshot = {
     ...data,
     today: "2026-11-15",
@@ -215,6 +218,7 @@ test("virada da meia-noite em Recife atualiza a tela aberta e mostra vazio sem e
     return route.fulfill({ json: snapshot });
   });
   await page.goto("/admin/gestao");
+  await page.clock.pauseAt(new Date("2026-11-15T02:59:59Z"));
   await expect(page.locator(".ledger-period time")).toHaveAttribute(
     "datetime",
     "2026-11-14",
