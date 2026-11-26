@@ -1,11 +1,12 @@
 import { cookies } from "next/headers";
 import { database } from "./db";
 import { hash } from "./security";
+import type { Row } from "./types";
 /**
  * Com JAVA_API_URL definida, o login é emitido e validado pela API Java (backend/): a sessão é consultada em
  * GET /api/me. Sem a variável, tudo segue como antes (sessões no banco do próprio site).
  */
-async function currentUserFromJavaApi(token: string) {
+async function currentUserFromJavaApi(token: string): Promise<Row | null> {
   const base = process.env.JAVA_API_URL;
   if (!base || token.length > 2000) return null;
   try {
@@ -23,7 +24,7 @@ async function currentUserFromJavaApi(token: string) {
     return null;
   }
 }
-export async function currentUser() {
+export async function currentUser(): Promise<Row | null> {
   const token = (await cookies()).get("ph_session")?.value;
   if (process.env.JAVA_API_URL)
     return token ? currentUserFromJavaApi(token) : null;
